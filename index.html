@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Lưu Bút Ngày Ra Trường – 12B1</title>
+
+<style>
+*{box-sizing:border-box;font-family:"Segoe UI",sans-serif}
+body{
+  margin:0;
+  background:linear-gradient(to bottom,#fff0f5,#f0f8ff);
+  overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+  padding:80px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#bdeff0,#ffd1dc);
+}
+header h1{font-size:42px;margin:0}
+header p{font-size:18px;opacity:.9}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  background:#fff;
+  padding:15px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+nav button{
+  border:none;
+  background:#ffb6c1;
+  padding:10px 18px;
+  border-radius:20px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* SECTION */
+section{
+  display:none;
+  padding:40px 20px;
+  max-width:900px;
+  margin:auto;
+}
+section.active{display:block}
+
+/* QUOTE */
+.quote{
+  font-size:20px;
+  text-align:center;
+  font-style:italic;
+  margin-bottom:30px;
+  color:#555;
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+/* VIDEO */
+.video-box{
+  margin-top:30px;
+  text-align:center;
+}
+.video-box video{
+  width:100%;
+  max-width:700px;
+  border-radius:20px;
+  box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+/* NOTE */
+.note-box{
+  background:#fff;
+  padding:20px;
+  border-radius:20px;
+  margin-bottom:20px;
+  box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+textarea,input{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+}
+button.submit{
+  background:#ffb6c1;
+  border:none;
+  padding:10px 20px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+/* MEDIA NOTE */
+.note{
+  background:#fffafc;
+  padding:15px;
+  border-radius:15px;
+  margin-top:15px;
+  position:relative;
+}
+.note img,
+.note video{
+  max-width:100%;
+  border-radius:15px;
+  margin-top:10px;
+}
+.delete{
+  position:absolute;
+  right:12px;
+  top:12px;
+  cursor:pointer;
+  font-size:18px;
+}
+
+/* FLOWER */
+.fall{
+  position:fixed;
+  top:-50px;
+  font-size:20px;
+  animation:fall linear infinite;
+  pointer-events:none;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌸 Lưu Bút Ngày Ra Trường 🌸</h1>
+  <p>Lớp 12B1 – Niên khóa 2023–2026</p>
+</header>
+
+<nav>
+  <button onclick="showTab('home')">Trang Chủ</button>
+  <button onclick="showTab('gallery')">Kỷ Niệm</button>
+  <button onclick="showTab('friends')">Lưu Bút Bạn Bè</button>
+  <button onclick="showTab('teachers')">Lời Nhắn Thầy Cô</button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="quote">
+    “Mỗi thế hệ học trò đi qua cánh cổng trường  
+    đều để lại phía sau một phần thanh xuân không thể lặp lại.”
+  </div>
+
+  <div class="card">
+    <h2>Giới thiệu lớp 12B1</h2>
+    <p>
+      Lớp <b>12B1</b> gồm <b>44 thành viên</b>, mỗi bạn một cá tính, một câu chuyện riêng,
+      nhưng đã cùng nhau đi qua những năm tháng thanh xuân đẹp nhất của tuổi học trò.
+    </p>
+    <p>
+      Đồng hành cùng chúng em là <b>cô Võ Hồng Phỉ</b> – giáo viên <b>môn Hóa</b>,
+      người không chỉ truyền đạt kiến thức mà còn âm thầm dạy chúng em cách kiên trì,
+      trách nhiệm và trưởng thành.
+    </p>
+    <p>
+      Trang lưu bút này được tạo ra để lưu giữ hình ảnh, cảm xúc
+      và những lời nhắn chân thành nhất của một thời không thể quay lại.
+    </p>
+
+    <!-- VIDEO TRANG CHỦ -->
+    <div class="video-box">
+      <video controls preload="metadata">
+        <source src="video.mp4" type="video/mp4">
+        Trình duyệt của bạn không hỗ trợ video.
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="note-box">
+    <h3>📸 Kỷ niệm cùng 12B1</h3>
+    <p>Bạn có thể thả ảnh hoặc video về những khoảnh khắc gắn bó cùng lớp vào đây 💗</p>
+
+    <input type="file" id="mediaFile" accept="image/*,video/*">
+    <textarea id="mediaText" placeholder="Viết cảm nghĩ cho kỷ niệm này..."></textarea>
+    <button class="submit" onclick="addMedia()">Gửi</button>
+  </div>
+
+  <div id="mediaList"></div>
+</section>
+
+<!-- FRIENDS -->
+<section id="friends">
+  <div class="note-box">
+    <input id="fname" placeholder="Tên bạn">
+    <textarea id="fcontent" placeholder="Viết lưu bút..."></textarea>
+    <button class="submit" onclick="addNote('friends')">Gửi</button>
+  </div>
+  <div id="friendsList"></div>
+</section>
+
+<!-- TEACHERS -->
+<section id="teachers">
+  <div class="note-box">
+    <input id="tname" placeholder="Tên thầy/cô">
+    <textarea id="tcontent" placeholder="Lời nhắn..."></textarea>
+    <button class="submit" onclick="addNote('teachers')">Gửi</button>
+  </div>
+  <div id="teachersList"></div>
+</section>
+
+<script>
+function showTab(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* NOTES */
+function addNote(type){
+  const name=document.getElementById(type==='friends'?'fname':'tname');
+  const content=document.getElementById(type==='friends'?'fcontent':'tcontent');
+  if(!name.value||!content.value)return;
+
+  const data=JSON.parse(localStorage.getItem(type)||"[]");
+  data.push({name:name.value,content:content.value});
+  localStorage.setItem(type,JSON.stringify(data));
+  name.value="";content.value="";
+  render(type);
+}
+
+function render(type){
+  const list=document.getElementById(type+'List');
+  const data=JSON.parse(localStorage.getItem(type)||"[]");
+  list.innerHTML="";
+  data.forEach((n,i)=>{
+    list.innerHTML+=`
+    <div class="note">
+      <b>${n.name}</b>
+      <p>${n.content}</p>
+      <span class="delete" onclick="del('${type}',${i})">🗑</span>
+    </div>`;
+  });
+}
+
+function del(type,i){
+  const data=JSON.parse(localStorage.getItem(type));
+  data.splice(i,1);
+  localStorage.setItem(type,JSON.stringify(data));
+  render(type);
+}
+
+render('friends');render('teachers');
+
+/* MEDIA */
+function addMedia(){
+  const file=document.getElementById("mediaFile").files[0];
+  const text=document.getElementById("mediaText").value;
+  if(!file)return;
+
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const data=JSON.parse(localStorage.getItem("gallery")||"[]");
+    data.push({src:reader.result,type:file.type,text});
+    localStorage.setItem("gallery",JSON.stringify(data));
+    document.getElementById("mediaFile").value="";
+    document.getElementById("mediaText").value="";
+    renderMedia();
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderMedia(){
+  const list=document.getElementById("mediaList");
+  const data=JSON.parse(localStorage.getItem("gallery")||"[]");
+  list.innerHTML="";
+  data.forEach((m,i)=>{
+    list.innerHTML+=`
+    <div class="note">
+      ${m.type.startsWith("image")
+        ? `<img src="${m.src}">`
+        : `<video src="${m.src}" controls></video>`}
+      <p>${m.text||""}</p>
+      <span class="delete" onclick="delMedia(${i})">🗑</span>
+    </div>`;
+  });
+}
+
+function delMedia(i){
+  const data=JSON.parse(localStorage.getItem("gallery"));
+  data.splice(i,1);
+  localStorage.setItem("gallery",JSON.stringify(data));
+  renderMedia();
+}
+renderMedia();
+
+/* FLOWER */
+setInterval(()=>{
+  const f=document.createElement("div");
+  f.className="fall";
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDuration=5+Math.random()*5+"s";
+  f.innerText="🌸";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),10000);
+},400);
+</script>
+
+</body>
+</html>
